@@ -1,0 +1,85 @@
+/**
+ * Component theme for `<pb-page theme="…">`.
+ *
+ * `themableMixin` adopts this sheet into each themable element's shadow root.
+ * Selectors must use `:host(tag-name)` so they only apply inside the matching
+ * component (see TEI Publisher `components.css`).
+ */
+
+:host(pb-authority-lookup) {
+  color: var(--vscode-foreground);
+  color-scheme: inherit;
+}
+
+:host(pb-authority-lookup) header > input {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  border-radius: 2px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid
+    var(
+      --vscode-input-border,
+      color-mix(in srgb, var(--vscode-foreground) 22%, transparent)
+    );
+  outline: none;
+}
+
+:host(pb-authority-lookup) header > input::placeholder {
+  color: var(
+    --vscode-input-placeholderForeground,
+    var(--vscode-descriptionForeground)
+  );
+}
+
+:host(pb-authority-lookup) header > input:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+:host(pb-authority-lookup) a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration: none;
+}
+
+:host(pb-authority-lookup) a:hover {
+  color: var(--vscode-textLink-activeForeground);
+  text-decoration: underline;
+}
+
+:host(pb-authority-lookup) .details {
+  color: var(--vscode-descriptionForeground);
+  font-size: 0.78rem;
+}
+
+:host(pb-authority-lookup) .badge {
+  color: var(--vscode-badge-foreground, #f0f0f0);
+}
+
+:host(pb-authority-lookup) .source {
+  background-color: var(--vscode-badge-background, #637b8c);
+}
+
+:host(pb-authority-lookup) .register {
+  background-color: var(
+    --vscode-button-secondaryBackground,
+    var(--pb-color-lighter, #35424b)
+  );
+  color: var(
+    --vscode-button-secondaryForeground,
+    var(--vscode-badge-foreground, #f0f0f0)
+  );
+}
+
+:host(pb-authority-lookup) .occurrences.badge {
+  background-color: var(--vscode-badge-background, #f6a623);
+  color: var(--vscode-badge-foreground, #f0f0f0);
+}
+
+:host(pb-authority-lookup) button:hover {
+  background: var(--vscode-toolbar-hoverBackground, rgba(127, 127, 127, 0.2));
+}

@@ -1,0 +1,470 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+}
+
+/* pb-page wraps the editor so themableMixin can adopt the component theme. */
+pb-page {
+  display: block;
+  height: 100%;
+}
+
+/* Native controls (search inputs, checkboxes) follow the VS Code theme. */
+body.vscode-dark,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) {
+  color-scheme: dark;
+}
+
+body.vscode-light,
+body.vscode-high-contrast-light {
+  color-scheme: light;
+}
+
+/*
+ * JinnTap 1.32+ owns chrome layout (toolbar / breadcrumb / editor / bottom
+ * attribute dock) and ships usable toolbar styles via CSS variables. For a
+ * fixed-height VS Code webview we rely on the `fill` attribute so only the
+ * editor pane scrolls, and re-skin chrome with the `--jinn-tap-*` tokens.
+ */
+jinn-tap {
+  height: 100%;
+  --jinn-tap-background-color: var(--vscode-editor-background);
+  --jinn-tap-toolbar-bg: var(--vscode-editor-background);
+  /* Prefer full foreground over --vscode-icon-foreground: the latter is often
+     too muted on dark themes for small toolbar glyphs. */
+  --jinn-tap-toolbar-fg: var(--vscode-foreground);
+  --jinn-tap-toolbar-separator: var(--vscode-panel-border);
+  --jinn-tap-toolbar-hover: var(--vscode-toolbar-hoverBackground);
+  --jinn-tap-toolbar-active: var(--vscode-toolbar-hoverBackground);
+  --jinn-tap-toolbar-mark: var(--vscode-inputOption-activeBackground);
+  --jinn-tap-toolbar-mark-fg: var(--vscode-foreground);
+  --jinn-tap-toolbar-btn-size: 26px;
+  --jinn-tap-toolbar-dropdown-bg: var(--vscode-dropdown-background);
+  --jinn-tap-toolbar-dropdown-border: var(--vscode-dropdown-border);
+  --jinn-tap-toolbar-dropdown-shadow: 0 2px 8px var(--vscode-widget-shadow);
+  --jinn-tap-toolbar-focus-ring: var(--vscode-focusBorder);
+  --jinn-tap-chrome-inline: 0.75rem;
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+}
+
+/*
+ * jinn-tap.css also defines the light-theme tokens on `.jinn-tap-toolbar`
+ * itself (`#1a1a1a`), which would shadow any parent override. Re-apply here.
+ */
+.jinn-tap-toolbar,
+jinn-tap .toolbar {
+  --jinn-tap-toolbar-bg: var(--vscode-editor-background);
+  --jinn-tap-toolbar-fg: var(--vscode-foreground);
+  --jinn-tap-toolbar-separator: var(--vscode-panel-border);
+  --jinn-tap-toolbar-hover: var(--vscode-toolbar-hoverBackground);
+  --jinn-tap-toolbar-active: var(--vscode-toolbar-hoverBackground);
+  --jinn-tap-toolbar-mark: var(--vscode-inputOption-activeBackground);
+  --jinn-tap-toolbar-mark-fg: var(--vscode-foreground);
+  --jinn-tap-toolbar-dropdown-bg: var(--vscode-dropdown-background);
+  --jinn-tap-toolbar-dropdown-border: var(--vscode-dropdown-border);
+  --jinn-tap-toolbar-dropdown-shadow: 0 2px 8px var(--vscode-widget-shadow);
+  --jinn-tap-toolbar-focus-ring: var(--vscode-focusBorder);
+}
+
+jinn-tap > nav:has(.toolbar) {
+  border-bottom-color: var(--vscode-panel-border);
+}
+
+/* Toolbar glyphs use Bootstrap Icons (same set as upstream JinnTap). Force
+   foreground on the glyph itself so icons stay readable on dark themes. */
+.jinn-tap-toolbar .toolbar-button,
+.jinn-tap-toolbar details.dropdown > summary,
+.jinn-tap-toolbar .toolbar-button .bi,
+.jinn-tap-toolbar details.dropdown .bi {
+  color: var(--jinn-tap-toolbar-fg);
+}
+
+.jinn-tap-toolbar .toolbar-button.active,
+.jinn-tap-toolbar .toolbar-button.active .bi {
+  color: var(--jinn-tap-toolbar-mark-fg);
+}
+
+.jinn-tap-toolbar .toolbar-button .bi,
+.jinn-tap-toolbar details.dropdown .bi {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Reading pane: measure, rhythm, and quieter entity styling.
+ * Stock tei-editor-styles.css uses saturated text colours tuned for light
+ * themes; on dark backgrounds they shout over the prose and some (terms)
+ * fail contrast. Prefer body colour + a coloured underline. */
+jinn-tap .editor-area .tiptap,
+jinn-tap .editor-area .ProseMirror {
+  padding: 1.25rem 1.5rem 3rem;
+  box-sizing: border-box;
+  max-width: 42rem;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--vscode-editor-foreground);
+}
+
+jinn-tap .editor-area tei-p {
+  margin: 0.9em 0;
+}
+
+jinn-tap .editor-area tei-head {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35em;
+}
+
+jinn-tap .editor-area tei-div > tei-head {
+  margin-top: 2rem;
+}
+
+jinn-tap .editor-area .tiptap > tei-div:first-child > tei-head:first-child {
+  margin-top: 0;
+}
+
+/* Nested heads: keep hierarchy without bold+italic shouting. */
+jinn-tap .editor-area tei-div > tei-div > tei-head {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+  color: var(--vscode-foreground);
+}
+
+jinn-tap .editor-area tei-div > tei-div > tei-div > tei-head {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+
+jinn-tap .editor-area tei-opener {
+  margin: 0.5rem 0 1.25rem;
+  line-height: 1.55;
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap .editor-area tei-opener tei-persname,
+jinn-tap .editor-area tei-opener tei-placeName {
+  color: inherit;
+}
+
+/* Named entities: same ink as body, type signalled by underline hue. */
+jinn-tap .editor-area tei-persname,
+jinn-tap .editor-area tei-placeName,
+jinn-tap .editor-area tei-orgName,
+jinn-tap .editor-area tei-term {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  border-radius: 2px;
+}
+
+jinn-tap .editor-area tei-persname {
+  text-decoration-color: color-mix(in srgb, #c4704a 70%, var(--vscode-editor-foreground));
+  background: color-mix(in srgb, #c4704a 10%, transparent);
+}
+
+jinn-tap .editor-area tei-placeName {
+  text-decoration-color: color-mix(in srgb, #c9a04a 75%, var(--vscode-editor-foreground));
+  background: color-mix(in srgb, #c9a04a 10%, transparent);
+}
+
+jinn-tap .editor-area tei-orgName {
+  text-decoration-color: color-mix(in srgb, #d07850 70%, var(--vscode-editor-foreground));
+  background: color-mix(in srgb, #d07850 10%, transparent);
+}
+
+jinn-tap .editor-area tei-term {
+  text-decoration-color: color-mix(in srgb, #a78bc4 80%, var(--vscode-editor-foreground));
+  background: color-mix(in srgb, #a78bc4 12%, transparent);
+}
+
+jinn-tap .editor-area tei-hi[rend="i"] {
+  font-style: italic;
+  color: inherit;
+}
+
+jinn-tap .editor-area tei-anchor {
+  color: var(--vscode-textLink-foreground);
+  font-size: 0.75em;
+  text-decoration: none;
+}
+
+jinn-tap .editor-area tei-note:not([_reference]) {
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap .editor-area tei-listAnnotation::before {
+  border-top-color: var(--vscode-panel-border);
+}
+
+jinn-tap .editor-area tei-figure {
+  border-color: var(--vscode-panel-border);
+}
+
+/* Captions / descriptions must not inherit the large tei-head scale. */
+jinn-tap .editor-area tei-figure > tei-head {
+  font-size: 0.85em;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap .editor-area tei-figure > tei-figDesc {
+  display: block;
+  font-size: 0.8em;
+  line-height: 1.4;
+  text-align: right;
+  margin-top: 0.35rem;
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap .editor-area tei-gap,
+jinn-tap .editor-area tei-supplied {
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Dropdown menu items follow the VS Code menu palette. */
+.jinn-tap-toolbar details.dropdown > ul {
+  color: var(--vscode-dropdown-foreground);
+}
+
+.jinn-tap-toolbar details.dropdown > ul a:hover {
+  background: var(--vscode-menu-selectionBackground);
+  color: var(--vscode-menu-selectionForeground);
+}
+
+/* Tooltips (buttons carry data-tooltip; Pico is not loaded). */
+.jinn-tap-toolbar [data-tooltip] {
+  position: relative;
+}
+
+.jinn-tap-toolbar [data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 2px 6px;
+  font-family: var(--vscode-font-family);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--vscode-editorHoverWidget-foreground);
+  background: var(--vscode-editorHoverWidget-background);
+  border: 1px solid var(--vscode-editorHoverWidget-border);
+  border-radius: 4px;
+}
+
+/*
+ * Breadcrumb is a direct child of <jinn-tap> (not under .jinn-tap-aside) and
+ * uses <button> crumbs. Theme it to the editor chrome.
+ */
+jinn-tap > nav.navigation-panel {
+  background: var(--vscode-editor-background);
+  border-bottom-color: var(--vscode-panel-border);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: 12px;
+}
+
+jinn-tap > nav.navigation-panel li + li::before {
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap > nav.navigation-panel button:hover,
+jinn-tap > nav.navigation-panel a:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+jinn-tap > nav.navigation-panel li:last-child button,
+jinn-tap > nav.navigation-panel li:last-child a {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Attribute dock / aside. */
+.jinn-tap-aside {
+  --jinn-tap-background-color: var(
+    --vscode-sideBar-background,
+    var(--vscode-editor-background)
+  );
+  /* Authority select buttons (link icons) — light icons on a filled chip. */
+  --jinn-tap-authority-select-bg: var(--vscode-button-background);
+  --jinn-tap-authority-select-bg-hover: var(--vscode-button-hoverBackground);
+  --jinn-tap-authority-select-fg: var(--vscode-button-foreground);
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground));
+  /* pb-components tokens inherit into shadow roots. */
+  --pb-color-primary: var(--vscode-foreground);
+  --pb-color-inverse: var(--vscode-badge-foreground, #f0f0f0);
+  --pb-color-border: var(--vscode-panel-border);
+  --pb-color-lighter: var(--vscode-badge-background, #35424b);
+  --pb-color-focus: var(--vscode-badge-background, #f6a623);
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel:not(:empty) {
+  border-top-color: var(--vscode-panel-border);
+  background: var(
+    --vscode-sideBar-background,
+    var(--vscode-editor-background)
+  );
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground));
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel fieldset label {
+  color: var(--vscode-foreground);
+}
+
+/*
+ * --vscode-input-border is often unset on default dark themes, so fall back to
+ * a faint foreground mix that still reads as a field edge.
+ */
+jinn-tap > .jinn-tap-aside .attribute-panel fieldset input,
+jinn-tap > .jinn-tap-aside .attribute-panel fieldset select {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid
+    var(
+      --vscode-input-border,
+      color-mix(in srgb, var(--vscode-foreground) 22%, transparent)
+    );
+  border-radius: 2px;
+  accent-color: var(--vscode-focusBorder);
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel fieldset input:focus,
+jinn-tap > .jinn-tap-aside .attribute-panel fieldset select:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel footer button {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: 1px solid var(--vscode-button-border, transparent);
+  /* Match the compact dock chrome (labels ~0.72rem), not a large primary CTA. */
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  gap: 0.25rem;
+  border-radius: 3px;
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel footer button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel footer button:hover {
+  background: var(--vscode-button-hoverBackground);
+  filter: none;
+}
+
+.attribute-panel__toggle {
+  color: var(--vscode-foreground);
+  border-color: var(--vscode-panel-border);
+}
+
+.attribute-panel__toggle:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.attribute-panel__summary {
+  color: var(--vscode-foreground);
+}
+
+.attribute-panel__info .label {
+  color: var(--vscode-foreground);
+}
+
+.attribute-panel__info .label a {
+  color: var(--vscode-textLink-foreground);
+}
+
+.attribute-panel__info .label a:hover {
+  color: var(--vscode-textLink-activeForeground);
+}
+
+.attribute-panel__info p {
+  color: var(--vscode-descriptionForeground);
+}
+
+/* Occurrence snippets wrap the match in a bare <mark> (browser yellow default). */
+jinn-tap > .jinn-tap-aside .attribute-panel .occurrences {
+  color: var(--vscode-foreground);
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel .occurrences h5 {
+  color: var(--vscode-descriptionForeground);
+  opacity: 1;
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel .occurrences mark {
+  background: var(
+    --vscode-editor-findMatchHighlightBackground,
+    color-mix(in srgb, var(--vscode-editor-findMatchBackground, #ea5c00) 45%, transparent)
+  );
+  color: var(--vscode-editor-foreground);
+  border-radius: 2px;
+  padding: 0 0.15em;
+}
+
+jinn-tap > .jinn-tap-aside .attribute-panel .occurrences input[type="checkbox"] {
+  accent-color: var(--vscode-checkbox-background, var(--vscode-focusBorder));
+}
+
+/* Authority lookup edit/add parts when the host styles them. */
+jinn-tap pb-authority-lookup::part(edit-entity),
+jinn-tap pb-authority-lookup::part(add-entity) {
+  color: var(--vscode-foreground);
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+jinn-tap pb-authority-lookup::part(edit-entity):hover,
+jinn-tap pb-authority-lookup::part(add-entity):hover {
+  background: var(--vscode-toolbar-activeBackground, var(--vscode-toolbar-hoverBackground));
+}
+
+/*
+ * Workspace asset picker: browse images next to the XML file, but do not offer
+ * upload/delete (those belong in the explorer / filesystem).
+ */
+jinn-tap .asset-picker__dropzone,
+jinn-tap .asset-picker__delete {
+  display: none !important;
+}
+
+jinn-tap .asset-picker__note {
+  color: var(--vscode-descriptionForeground);
+}
+
+jinn-tap .asset-picker__thumb {
+  background: var(--vscode-input-background);
+  border-color: var(
+    --vscode-input-border,
+    color-mix(in srgb, var(--vscode-foreground) 22%, transparent)
+  );
+  color: var(--vscode-foreground);
+}
+
+jinn-tap .asset-picker__thumb.is-selected {
+  outline-color: var(--vscode-focusBorder);
+}

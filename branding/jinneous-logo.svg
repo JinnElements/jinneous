@@ -1,0 +1,146 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+    <stop offset="0%"   stop-color="#4a2f16"/>
+    <stop offset="45%"  stop-color="#2a1b0d"/>
+    <stop offset="100%" stop-color="#100a05"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="42%" r="46%">
+    <stop offset="0%"   stop-color="#f0a53a" stop-opacity="0.50"/>
+    <stop offset="55%"  stop-color="#c97420" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#c97420" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%"   stop-color="#f9c25a"/>
+    <stop offset="60%"  stop-color="#f2ac3b"/>
+    <stop offset="100%" stop-color="#e59a2c"/>
+  </linearGradient>
+  <linearGradient id="tailg" x1="0.7" y1="0" x2="0.25" y2="1">
+    <stop offset="0%"   stop-color="#f2ac3b"/>
+    <stop offset="62%"  stop-color="#e39c30"/>
+    <stop offset="76%"  stop-color="#c8913c"/>
+    <stop offset="88%"  stop-color="#4f9ed4"/>
+    <stop offset="100%" stop-color="#2f8fce"/>
+  </linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+</defs>
+
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#glow)"/>
+<ellipse cx="500" cy="390" rx="315" ry="315" fill="#f0a53a" opacity="0.13" filter="url(#soft)"/>
+
+<g stroke="#59341a" stroke-linejoin="round" stroke-linecap="round">
+
+<!-- ===== genie smoke tail ===== -->
+<path d="M380,510
+         C 318,572 286,662 308,732
+         C 324,784 366,804 356,842
+         C 346,876 304,884 288,862
+         C 274,842 294,812 312,824
+         C 326,832 320,852 308,848
+         C 330,860 354,832 334,810
+         C 310,784 346,744 386,718
+         C 454,676 548,634 590,580
+         C 622,538 634,506 626,474 Z"
+      fill="url(#tailg)" stroke-width="14"/>
+
+<!-- ===== torso ===== -->
+<path d="M366,442
+         C 358,362 410,320 494,318
+         C 578,316 628,360 622,442
+         C 618,504 586,542 536,552
+         C 470,564 398,544 376,510
+         C 368,496 366,464 366,442 Z"
+      fill="url(#gold)" stroke-width="15"/>
+
+<!-- ===== arm crossing the body ===== -->
+<path d="M452,388 C 380,400 328,450 334,504 C 340,552 404,562 478,516"
+      fill="none" stroke="#59341a" stroke-width="98"/>
+<path d="M452,388 C 380,400 328,450 334,504 C 340,552 404,562 478,516"
+      fill="none" stroke="url(#gold)" stroke-width="72"/>
+
+<!-- ===== ears ===== -->
+<path d="M376,248 C 336,210 320,154 336,118 C 366,138 392,188 400,238 Z"
+      fill="url(#gold)" stroke-width="13"/>
+<path d="M600,244 C 638,206 652,152 636,116 C 608,136 584,184 576,234 Z"
+      fill="url(#gold)" stroke-width="13"/>
+
+<!-- ===== head ===== -->
+<ellipse cx="488" cy="242" rx="146" ry="152" fill="url(#gold)" stroke-width="15"/>
+
+<!-- ===== hair: crown cap ===== -->
+<path d="M348,206
+         C 342,120 402,90 488,90
+         C 576,90 634,120 628,206
+         C 596,158 552,140 488,140
+         C 424,140 378,158 348,206 Z"
+      fill="#59341a" stroke-width="13"/>
+
+<!-- ===== hair: crescent along the right rim ===== -->
+<path d="M604,158
+         C 634,214 640,306 616,362
+         C 602,392 576,396 572,368
+         C 592,324 590,258 578,212
+         C 586,188 596,170 604,158 Z"
+      fill="#59341a" stroke-width="13"/>
+
+<!-- ===== topknot: hooked curl ===== -->
+<path d="M484,100 C 476,50 498,10 538,12 C 572,14 580,54 548,64 C 528,70 522,50 538,42"
+      fill="none" stroke="#59341a" stroke-width="40"/>
+
+<!-- ===== face ===== -->
+<path d="M382,226 C 408,192 458,188 478,214" fill="none" stroke-width="17"/>
+<path d="M508,214 C 532,190 566,194 578,222" fill="none" stroke-width="17"/>
+
+<ellipse cx="426" cy="272" rx="20" ry="25" fill="#3d2110" stroke="none"/>
+<ellipse cx="516" cy="266" rx="20" ry="25" fill="#3d2110" stroke="none"/>
+<circle cx="433" cy="263" r="6" fill="#fff2d9" stroke="none"/>
+<circle cx="523" cy="257" r="6" fill="#fff2d9" stroke="none"/>
+
+<!-- big hooked nose -->
+<path d="M484,240 C 516,268 550,302 542,328 C 534,348 506,348 494,332"
+      fill="none" stroke-width="16"/>
+
+<!-- open grin with teeth and tongue -->
+<path d="M388,344 C 412,416 516,424 546,338
+         C 542,404 412,412 388,344 Z"
+      fill="#4a2611" stroke-width="14"/>
+<path d="M406,362 C 440,382 496,378 526,356" fill="none" stroke="#f7ead0" stroke-width="10" opacity="0.92"/>
+<path d="M434,390 C 462,408 500,402 514,382 C 504,408 448,412 434,390 Z"
+      fill="#c4703a" stroke="none"/>
+
+<!-- ===== XML document ===== -->
+<g transform="rotate(-11 754 522)">
+  <rect x="604" y="418" width="300" height="208" rx="26"
+        fill="#f7ead0" stroke-width="15"/>
+  <text x="634" y="480" font-family="Menlo, Consolas, monospace" font-weight="700"
+        font-size="34" fill="#c9862f" stroke="none">&lt;jinn&gt;</text>
+  <rect x="634" y="502" width="9" height="52" rx="4.5" fill="#2f8fce" stroke="none"/>
+  <rect x="660" y="502" width="190" height="17" rx="8.5" fill="#59341a" opacity="0.8" stroke="none"/>
+  <rect x="660" y="536" width="146" height="17" rx="8.5" fill="#59341a" opacity="0.55" stroke="none"/>
+  <text x="634" y="600" font-family="Menlo, Consolas, monospace" font-weight="700"
+        font-size="34" fill="#c9862f" stroke="none">&lt;/jinn&gt;</text>
+</g>
+
+<!-- ===== pointing hand, over the document ===== -->
+<path d="M462,466
+         C 512,452 556,468 560,502
+         C 564,538 532,562 490,562
+         C 448,562 424,538 424,506
+         C 424,482 442,472 462,466 Z"
+      fill="url(#gold)" stroke-width="14"/>
+<path d="M452,506 C 480,498 512,502 522,516" fill="none" stroke-width="9" opacity="0.7"/>
+<!-- index finger touching the markup -->
+<path d="M516,470
+         C 546,442 596,430 624,444
+         C 644,454 640,478 616,484
+         C 586,492 550,498 530,502 Z"
+      fill="url(#gold)" stroke-width="14"/>
+
+</g>
+
+<!-- ===== wordmark ===== -->
+<text x="512" y="972" text-anchor="middle"
+      font-family="Verdana, Geneva, sans-serif" font-weight="700"
+      font-size="118" fill="#6b4223" letter-spacing="-2">jinneous</text>
+</svg>
