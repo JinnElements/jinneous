@@ -20,7 +20,7 @@
         <ab>Greetings, dearest friend!</ab>
         <div n="1" type="day">
           <head>Arrival in <placeName key="geo-2809346">Aquae Mattiacorum</placeName></head>
-          <p>After a most arduous journey across the <placeName key="geo-2661786">Alps</placeName> (where I nearly lost my favorite <term>toga</term> to a particularly aggressive mountain goat), I finally reached <placeName key="geo-2809346">Aquae Mattiacorum</placeName>. The <term>thermal baths</term> here are truly divine! The <persName>Bath Master Gaius Balneator</persName><anchor xml:id="fn-gaius-balneator" type="note"/> led me through the various <term>bathing chambers</term>. The <term>Caldarium</term> was so hot that I swear I saw <persName key="gnd-118770462">Vulcan</persName> himself taking a dip! In the <term>Tepidarium</term>, I encountered a group of <term key="gnd-4055409-0">Legionaries</term> from the <hi rend="i">XXII Legion</hi>, who regaled me with tales of their adventures along the <placeName>Limes</placeName> - though I suspect some of their stories about <hi rend="i">giant bears</hi> and <hi rend="i">flying barbarians</hi> might have been slightly exaggerated after a few too many cups of <term key="gnd-4065133-2">wine</term>.</p>
+          <p>After a most arduous journey across the <placeName key="geo-2661786">Alps</placeName> (where I nearly lost my favorite <term>toga</term> to a particularly aggressive mountain goat), I finally reached <placeName key="geo-2809346">Aquae Mattiacorum</placeName>. The <term>thermal baths</term> here are truly divine<anchor xml:id="fn-ms1i0f7d-ie0vth" type="note"/>! The <persName>Bath Master Gaius Balneator</persName><anchor xml:id="fn-gaius-balneator" type="note"/> led me through the various <term>bathing chambers</term>. The <term>Caldarium</term> was so hot that I swear I saw <persName key="gnd-118770462">Vulcan</persName> himself taking a dip! In the <term>Tepidarium</term>, I encountered a group of <term key="gnd-4055409-0">Legionaries</term> from the <hi rend="i">XXII Legion</hi>, who regaled me with tales of their adventures along the <placeName>Limes</placeName> - though I suspect some of their stories about <hi rend="i">giant bears</hi> and <hi rend="i">flying barbarians</hi> might have been slightly exaggerated after a few too many cups of <term key="gnd-4065133-2">wine</term><anchor xml:id="fn-ms1i0qhx-iarnty" type="note"/>.</p>
           <p>The <term key="gnd-4040311-7">mosaics</term> in the <term>Frigidarium</term> are so magnificent that even <persName key="gnd-118503642">Apollo</persName> would be green with envy! They depict scenes of <persName key="gnd-11952354X">Neptune</persName> riding a chariot pulled by <hi rend="i">giant seahorses</hi> - though I must say, the artist seems to have taken some creative liberties with the anatomy of the creatures.</p>
           <p>In the evening, I dined at the <term key="gnd-4071600-4">tavern</term> of <persName>Marcus Vinarius</persName><anchor xml:id="fn-marcus-vinarius" type="note"/>, where I found a most excellent <term key="gnd-4065133-2">Falernian wine</term>. The innkeeper claimed that <persName key="gnd-118623567">Emperor Trajan</persName><anchor xml:id="fn-emperor-trajan" type="note"/> himself had dined here - though I suspect this story might be as authentic as the <hi rend="i">Egyptian mummy</hi> he keeps in the corner for decoration.</p>
           <p>The ladies serving in the tavern looked really sexy and offered additional service for a small fee.</p>
@@ -56,8 +56,14 @@
   </text>
   <standOff>
     <listAnnotation>
+      <note target="#fn-ms1i0f7d-ie0vth">
+        <p>Maybe not so divine</p>
+      </note>
       <note target="#fn-gaius-balneator" n="">
         <p>Gaius Balneator - A bath master of questionable reputation, known for his tendency to "accidentally" mix up the hot and cold baths, much to the amusement (or horror) of his patrons.</p>
+      </note>
+      <note target="#fn-ms1i0qhx-iarnty">
+        <p>wine or divine?</p>
       </note>
       <note target="#fn-marcus-vinarius" n="">
         <p>Marcus Vinarius - A wine merchant who claims to have served every emperor since <persName>Romulus</persName>, though his memory seems to improve with each cup of wine he serves.</p>

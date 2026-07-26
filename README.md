@@ -1,57 +1,51 @@
+![jinneous](media/jinneous-logo.png)
+
 # jinneous
 
-A WYSIWYM writing surface for TEI documents inside VS Code, powered by
-[JinnTap](https://github.com/JinnElements/jinn-tap). jinneous is a *companion*
-to source-level XML editing (e.g. the Red Hat XML extension), not a replacement:
-open a TEI file as XML for precise, source-tracked work, and switch to jinneous
-when you want a Word-style writing environment.
+Write and edit **TEI** and **JATS** documents in VS Code with a familiar, Word-like surface — while your file stays proper XML underneath.
 
-## How it works
+jinneous is a *companion* to source editing, not a replacement. Keep using the text editor (and tools such as the Red Hat XML extension) for precise markup work; open jinneous when you want to focus on the text and structure without staring at angle brackets.
 
-jinneous contributes a `CustomTextEditorProvider` (`jinneous.tapEditor`) with
-`priority: "option"`, so it never displaces the default text editor. The
-underlying `TextDocument` remains the single source of truth:
+Powered by [JinnTap](https://github.com/JinnElements/jinn-tap).
 
-- On open, the full document text is pushed into a `<jinn-tap>` web component
-  hosted in a webview (`editor.xml = text`).
-- Edits in the visual editor arrive via JinnTap's `content-change` event
-  (`detail.xml`) and are written back as a whole-document replacement through a
-  `WorkspaceEdit`.
-- Editing the same file as raw XML reloads the visual editor, and vice versa —
-  document-level sync, not caret-level.
+## Getting started
 
-Because the document is the source of truth, the raw-XML view and the jinneous
-view can be open side by side (split editor) and stay in sync.
+1. Install **jinneous** from the Extensions view.
+2. Open a `.xml` or `.tei` file as usual.
+3. Run **Open in jinneous (WYSIWYM)** from the editor title bar, the Command Palette, or the explorer context menu.
 
-## Try it
+Tip: open jinneous in a split beside the XML source. Both views edit the same file and stay in sync when you save or switch between them.
 
-1. `npm install`
-2. Press **F5** ("Run Extension"). A second VS Code window opens on the
-   `sample/` folder.
-3. Open `sample/travel-report.xml`. It opens as XML by default.
-4. Run **"Open in jinneous (WYSIWYM)"** from the editor title bar, the command
-   palette, or the explorer context menu — ideally in a split beside the XML.
+jinneous never takes over as the default editor for XML — you choose when to use it.
 
-## Status: minimal scaffold
+## What you can do
 
-This is a first, deliberately minimal cut. Known limitations to address next:
+- Edit TEI and JATS with headings, paragraphs, emphasis, lists, tables, figures, and more
+- Use a toolbar and keyboard shortcuts familiar from word processors
+- Work with images next to your document (pick files from the document folder)
+- Look up authorities where the schema supports them (for example GND or GeoNames)
+- Switch freely between the visual editor and raw XML
 
-- **Round-trip fidelity.** Write-back replaces the whole document with JinnTap's
-  re-serialized XML. Constructs JinnTap does not model in its schema (comments,
-  processing instructions, insignificant whitespace, attribute order) may be
-  normalised or dropped. Validate this on real documents before trusting the
-  visual editor for source-tracked files.
-- **Whole-document replacement** produces coarse diffs and a coarse undo
-  history; a minimal-edit / diffing strategy would improve both.
-- **Schema coverage.** Uses JinnTap's default TEI schema (`format="tei"`).
-  Binding a project's own ODD/schema is not wired up yet.
-- Not yet verified against JinnTap's collaboration mode (intentionally unused).
+jinneous detects TEI vs JATS from the file name and root element. You can override that in settings if needed.
 
-## Build
+## Settings
 
-- `npm run compile` — build once.
-- `npm run watch` — rebuild on change.
-- `npm run typecheck` — type-check without emitting.
+| Setting | Purpose |
+| --- | --- |
+| `jinneous.format` | `auto` (default), or force `tei` / `jats` |
+| `jinneous.schemas.tei` | Optional path to a custom TEI schema |
+| `jinneous.schemas.jats` | Optional path to a custom JATS schema |
 
-The webview bundle is built as ES modules with code splitting because JinnTap
-uses dynamic `import()`; see `esbuild.mjs`.
+Leave the schema settings empty to use the built-in defaults. A custom schema can include its own stylesheet beside the JSON file.
+
+## Current limitations
+
+jinneous is early (`0.1.x`). Please try it on copies of important files first.
+
+- Saving from the visual editor rewrites the whole document as XML. Comments, processing instructions, and some formatting details may change or disappear if the visual model does not represent them.
+- Undo history and diffs can look coarser than when editing XML by hand.
+
+## Feedback & further reading
+
+- [JinnTap](https://github.com/JinnElements/jinn-tap) — the editor engine and schema documentation
+- Issues and contributions: use this extension’s repository

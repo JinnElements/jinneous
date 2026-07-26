@@ -1,15 +1,27 @@
 import * as vscode from "vscode";
 import xmlFormat from "xml-formatter";
+import { resolveEditorConfig, type EditorConfig } from "./editorConfig";
 import { listImagesUnder } from "./workspaceImages";
 
 type WebviewToHost =
   | { type: "ready" }
   | { type: "update"; xml: string }
-  | { type: "list-assets"; id: number };
+  | { type: "list-assets"; id: number }
+  | {
+      type: "toast";
+      message: string;
+      toastType: "info" | "warn" | "error";
+      confirm?: {
+        id: number;
+        confirmLabel: string;
+        cancelLabel: string;
+      };
+    };
 
 /**
- * A `CustomTextEditorProvider` that presents a TEI document in the JinnTap
- * WYSIWYM editor while keeping the text document as the single source of truth.
+ * A `CustomTextEditorProvider` that presents a TEI or JATS document in the
+ * JinnTap WYSIWYM editor while keeping the text document as the single source
+ * of truth.
  *
  * Registered with `priority: "option"`, so it never displaces the default text
  * editor: it is opened on demand ("Open With" / command), typically beside the
@@ -32,6 +44,11 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
     document: vscode.TextDocument,
     panel: vscode.WebviewPanel
   ): void {
+    const editorConfig = resolveEditorConfig(
+      document,
+      this.context.extensionUri
+    );
+
     const extensionRoots = [
       vscode.Uri.joinPath(this.context.extensionUri, "dist"),
       vscode.Uri.joinPath(this.context.extensionUri, "media"),
@@ -41,15 +58,20 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
       vscode.Uri.joinPath(document.uri, "..");
 
     const applyWebviewOptions = () => {
+      const roots = [...extensionRoots, documentDir()];
+      // Custom schema files live outside media/; allow the webview to fetch them.
+      if (editorConfig.customSchema) {
+        roots.push(editorConfig.schemaRoot);
+      }
       panel.webview.options = {
         enableScripts: true,
         // Document folder so relative <graphic url="…"> paths can load.
-        localResourceRoots: [...extensionRoots, documentDir()],
+        localResourceRoots: roots,
       };
     };
 
     applyWebviewOptions();
-    panel.webview.html = this.html(panel.webview);
+    panel.webview.html = this.html(panel.webview, editorConfig);
 
     /**
      * The text we last handed to (or received from) the webview. Used to break
@@ -145,6 +167,10 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
             });
             return;
           }
+          case "toast": {
+            await showToast(panel, msg);
+            return;
+          }
         }
       }
     );
@@ -155,7 +181,7 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
     });
   }
 
-  private html(webview: vscode.Webview): string {
+  private html(webview: vscode.Webview, editorConfig: EditorConfig): string {
     const nonce = makeNonce();
     const script = webview.asWebviewUri(
       vscode.Uri.joinPath(this.context.extensionUri, "dist", "webview.js")
@@ -181,12 +207,10 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
         "pb-components-theme.css"
       )
     );
-    // Upstream JinnTap TEI schema (Bootstrap Icons) plus Einstein's Debug Mode
-    // toolbar entry. Graphic `url` uses the Asset connector; the webview store
+    // Bundled TEI/JATS schema, or a path from jinneous.schemas.<format>.
+    // Graphic `url` / xlink:href uses the Asset connector; the webview store
     // lists images under the document folder (read-only — no upload/delete).
-    const schema = webview.asWebviewUri(
-      vscode.Uri.joinPath(this.context.extensionUri, "media", "schema.json")
-    );
+    const schema = webview.asWebviewUri(editorConfig.schemaUri);
     const csp = [
       `default-src 'none'`,
       // Figure placeholders / remote graphics (e.g. https://placehold.co/…).
@@ -211,14 +235,48 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
   <link href="${style}" rel="stylesheet" />
   <title>jinneous</title>
 </head>
-<body data-pb-components="${pbComponents}">
+<body data-pb-components="${pbComponents}" data-format="${editorConfig.format}">
   <pb-page endpoint="." api-version="1.0.0" theme="${pbTheme}">
-    <jinn-tap id="editor" format="tei" schema="${schema}" fill></jinn-tap>
+    <jinn-tap id="editor" format="${editorConfig.format}" schema="${schema}" fill></jinn-tap>
   </pb-page>
   <script type="module" nonce="${nonce}" src="${script}"></script>
 </body>
 </html>`;
   }
+}
+
+/**
+ * Map a JinnTap `jinn-toast` request onto VS Code notifications. Confirm toasts
+ * use a modal message box; the chosen action is posted back to the webview so
+ * JinnTap's onConfirm/onCancel callbacks can run.
+ */
+async function showToast(
+  panel: vscode.WebviewPanel,
+  msg: Extract<WebviewToHost, { type: "toast" }>
+): Promise<void> {
+  const show =
+    msg.toastType === "error"
+      ? vscode.window.showErrorMessage
+      : msg.toastType === "warn"
+        ? vscode.window.showWarningMessage
+        : vscode.window.showInformationMessage;
+
+  if (!msg.confirm) {
+    void show(msg.message);
+    return;
+  }
+
+  const choice = await show(
+    msg.message,
+    { modal: true },
+    msg.confirm.confirmLabel,
+    msg.confirm.cancelLabel
+  );
+  panel.webview.postMessage({
+    type: "toast-result",
+    id: msg.confirm.id,
+    confirmed: choice === msg.confirm.confirmLabel,
+  });
 }
 
 /**

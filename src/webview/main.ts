@@ -1,7 +1,7 @@
-// JinnTap chrome + TEI display styles, Bootstrap Icons (schema.json toolbar
-// labels + a few hard-coded JinnTap glyphs), then our VS Code theming overrides.
+// JinnTap chrome, Bootstrap Icons (schema toolbar labels + JinnTap glyphs),
+// then our VS Code theming overrides. Format-specific element styles load
+// from the schema JSON `css` property (injected by <jinn-tap>).
 import "../../node_modules/@jinntec/jinntap/dist/jinn-tap.css";
-import "../../node_modules/@jinntec/jinntap/dist/tei-editor-styles.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./style.css";
 // Registers the <jinn-tap> custom element.
@@ -71,12 +71,23 @@ interface JinnTapElement extends HTMLElement {
 
 type HostToWebview =
   | { type: "load"; text: string; assetBase?: string }
-  | { type: "assets"; id: number; assets: AssetMeta[] };
+  | { type: "assets"; id: number; assets: AssetMeta[] }
+  | { type: "toast-result"; id: number; confirmed: boolean };
 
 type WebviewToHost =
   | { type: "ready" }
   | { type: "update"; xml: string }
-  | { type: "list-assets"; id: number };
+  | { type: "list-assets"; id: number }
+  | {
+      type: "toast";
+      message: string;
+      toastType: "info" | "warn" | "error";
+      confirm?: {
+        id: number;
+        confirmLabel: string;
+        cancelLabel: string;
+      };
+    };
 
 const editor = document.getElementById("editor") as JinnTapElement;
 
@@ -85,6 +96,84 @@ const pendingLists = new Map<
   number,
   { resolve: (assets: AssetMeta[]) => void; reject: (err: Error) => void }
 >();
+
+let toastConfirmId = 0;
+const pendingToastConfirms = new Map<
+  number,
+  { onConfirm?: () => void; onCancel?: () => void }
+>();
+
+type JinnToastDetail = {
+  message?: unknown;
+  type?: string;
+  nohtml?: boolean;
+  sticky?: boolean;
+  confirm?: {
+    confirmLabel?: string;
+    cancelLabel?: string;
+    onConfirm?: () => void;
+    onCancel?: () => void;
+  };
+};
+
+/** Flatten JinnTap toast payloads (string / HTML / Node) to plain text for VS Code. */
+function toastMessageText(message: unknown, nohtml: boolean): string {
+  if (typeof message === "string") {
+    if (nohtml || !/[<>]/.test(message)) {
+      return message;
+    }
+    const el = document.createElement("div");
+    el.innerHTML = message;
+    return (el.textContent ?? message).trim();
+  }
+  if (message instanceof Node) {
+    return (message.textContent ?? "").trim();
+  }
+  if (message == null) {
+    return "";
+  }
+  return String(message);
+}
+
+function normalizeToastType(type: string | undefined): "info" | "warn" | "error" {
+  if (type === "error" || type === "warn") {
+    return type;
+  }
+  return "info";
+}
+
+document.addEventListener("jinn-toast", ((event: CustomEvent<JinnToastDetail>) => {
+  const detail = event.detail ?? {};
+  const message = toastMessageText(detail.message, detail.nohtml === true);
+  if (!message) {
+    return;
+  }
+  const toastType = normalizeToastType(detail.type);
+  const confirm = detail.confirm;
+  if (confirm) {
+    const id = ++toastConfirmId;
+    pendingToastConfirms.set(id, {
+      onConfirm: confirm.onConfirm,
+      onCancel: confirm.onCancel,
+    });
+    vscode.postMessage({
+      type: "toast",
+      message,
+      toastType,
+      confirm: {
+        id,
+        confirmLabel: confirm.confirmLabel || "OK",
+        cancelLabel: confirm.cancelLabel || "Cancel",
+      },
+    } satisfies WebviewToHost);
+    return;
+  }
+  vscode.postMessage({
+    type: "toast",
+    message,
+    toastType,
+  } satisfies WebviewToHost);
+}) as EventListener);
 
 function requestList(): Promise<AssetMeta[]> {
   const id = ++listReqId;
@@ -238,5 +327,18 @@ window.addEventListener("message", (event: MessageEvent<HostToWebview>) => {
     }
     pendingLists.delete(msg.id);
     pendingList.resolve(Array.isArray(msg.assets) ? msg.assets : []);
+    return;
+  }
+  if (msg?.type === "toast-result") {
+    const pending = pendingToastConfirms.get(msg.id);
+    if (!pending) {
+      return;
+    }
+    pendingToastConfirms.delete(msg.id);
+    if (msg.confirmed) {
+      pending.onConfirm?.();
+    } else {
+      pending.onCancel?.();
+    }
   }
 });

@@ -1,10 +1,11 @@
 {
   "name": "jinneous",
   "displayName": "jinneous",
-  "description": "A WYSIWYM writing surface for TEI documents, powered by JinnTap — a Word-style companion to source-level XML editing.",
+  "description": "A WYSIWYM writing surface for TEI and JATS documents, powered by JinnTap — a Word-style companion to source-level XML editing.",
   "version": "0.1.0",
   "publisher": "eXist-db",
   "license": "GPL-3.0-or-later",
+  "icon": "media/jinneous-logo.png",
   "engines": {
     "vscode": "^1.84.0"
   },
@@ -14,6 +15,7 @@
   "keywords": [
     "jinneous",
     "TEI",
+    "JATS",
     "XML",
     "WYSIWYM",
     "JinnTap",
@@ -27,7 +29,7 @@
     "customEditors": [
       {
         "viewType": "jinneous.tapEditor",
-        "displayName": "jinneous (WYSIWYM)",
+        "displayName": "Jinneous",
         "selector": [
           {
             "filenamePattern": "*.xml"
@@ -47,6 +49,31 @@
         "icon": "$(edit)"
       }
     ],
+    "configuration": {
+      "title": "jinneous",
+      "properties": {
+        "jinneous.format": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "tei",
+            "jats"
+          ],
+          "default": "auto",
+          "description": "XML dialect for the visual editor. \"auto\" detects TEI vs JATS from the file name and root element; \"tei\" / \"jats\" force that format."
+        },
+        "jinneous.schemas.tei": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom JinnTap schema JSON for TEI documents. Empty uses the bundled schema. Absolute, or relative to the first workspace folder."
+        },
+        "jinneous.schemas.jats": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom JinnTap schema JSON for JATS documents. Empty uses the bundled schema. Absolute, or relative to the first workspace folder."
+        }
+      }
+    },
     "menus": {
       "editor/title": [
         {
@@ -85,7 +112,7 @@
     "typescript": "^5.4.0"
   },
   "dependencies": {
-    "@jinntec/jinntap": "^1.34.1",
+    "@jinntec/jinntap": "^1.34.5",
     "@teipublisher/pb-components": "^3.6.6",
     "xml-formatter": "^3.7.0"
   }
