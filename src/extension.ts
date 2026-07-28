@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { JinneousEditorProvider } from "./jinneousEditorProvider";
+import { createNewDocument } from "./newDocument";
 
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
@@ -27,6 +28,17 @@ export function activate(context: vscode.ExtensionContext): void {
           JinneousEditorProvider.viewType
         );
       }
+    )
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand(
+      "jinneous.newTeiDocument",
+      (uri?: vscode.Uri) => createNewDocument("tei", uri)
+    ),
+    vscode.commands.registerCommand(
+      "jinneous.newJatsDocument",
+      (uri?: vscode.Uri) => createNewDocument("jats", uri)
     )
   );
 }

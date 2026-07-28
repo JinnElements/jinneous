@@ -20,6 +20,7 @@ jinneous never takes over as the default editor for XML — you choose when to u
 
 ## What you can do
 
+- Create a new TEI or JATS skeleton from **File → New File…**, the Command Palette, or a folder’s explorer context menu
 - Edit TEI and JATS with headings, paragraphs, emphasis, lists, tables, figures, and more
 - Use a toolbar and keyboard shortcuts familiar from word processors
 - Work with images next to your document (pick files from the document folder)

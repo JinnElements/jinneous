@@ -47,6 +47,18 @@
         "title": "Open in jinneous (WYSIWYM)",
         "category": "jinneous",
         "icon": "$(edit)"
+      },
+      {
+        "command": "jinneous.newTeiDocument",
+        "title": "New TEI Document",
+        "category": "jinneous",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "jinneous.newJatsDocument",
+        "title": "New JATS Document",
+        "category": "jinneous",
+        "icon": "$(new-file)"
       }
     ],
     "configuration": {
@@ -87,6 +99,26 @@
           "command": "jinneous.openEditor",
           "when": "resourceLangId == xml",
           "group": "navigation"
+        },
+        {
+          "command": "jinneous.newTeiDocument",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "jinneous.newJatsDocument",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "jinneous.newTeiDocument",
+          "group": "file"
+        },
+        {
+          "command": "jinneous.newJatsDocument",
+          "group": "file"
         }
       ],
       "commandPalette": [
