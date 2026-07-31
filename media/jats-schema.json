@@ -11,7 +11,7 @@
             "label": "<i class='bi bi-unindent'></i>"
         },
         "Clear Formatting": {
-            "command": "unsetAllMarks",
+            "command": "clearFormatting",
             "label": "<i class='bi bi-eraser'></i>",
             "order": 5
         },
@@ -27,6 +27,17 @@
             "command": "insertFigure",
             "label": "<i class='bi bi-images'></i>",
             "select": "Blocks"
+        },
+        "Show/Hide Code": {
+            "command": "toggleSource",
+            "label": "<i class='bi bi-filetype-xml'></i>",
+            "order": 20
+        },
+        "Fullscreen": {
+            "command": "toggleFullscreen",
+            "label": "<i class='bi bi-fullscreen'></i>",
+            "order": 21,
+            "requiresAttribute": "fullscreen"
         }
     },
     "selects": {
@@ -196,6 +207,7 @@
         "fig": {
             "type": "block",
             "selectable": true,
+            "gapCursor": true,
             "content": "(graphic|caption)*"
         },
         "caption": {

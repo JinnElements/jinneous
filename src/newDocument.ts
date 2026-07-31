@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { JinneousEditorProvider } from "./jinneousEditorProvider";
+import { JinnasticEditorProvider } from "./jinnasticEditorProvider";
 import type { XmlFormat } from "./editorConfig";
 
 /** Matches JinnTap's built-in `newDocumentTemplate` for TEI. */
@@ -44,29 +44,65 @@ const JATS_SKELETON = `<article article-type="research-article">
 </article>
 `;
 
+/** Matches JinnTap's built-in `newDocumentTemplate` for DocBook. */
+const DOCBOOK_SKELETON = `<article xmlns="http://docbook.org/ns/docbook"
+        xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0">
+  <info>
+    <title>Untitled</title>
+  </info>
+  <section>
+    <title>Section</title>
+    <para/>
+  </section>
+</article>
+`;
+
 const SKELETONS: Record<XmlFormat, string> = {
   tei: TEI_SKELETON,
   jats: JATS_SKELETON,
+  docbook: DOCBOOK_SKELETON,
+};
+
+const SAVE_OPTIONS: Record<
+  XmlFormat,
+  {
+    defaultName: string;
+    filters: { [name: string]: string[] };
+    title: string;
+  }
+> = {
+  tei: {
+    defaultName: "untitled.tei",
+    filters: { TEI: ["tei", "xml"], "All files": ["*"] },
+    title: "Create TEI Document",
+  },
+  jats: {
+    defaultName: "untitled.xml",
+    filters: { "JATS XML": ["xml"], "All files": ["*"] },
+    title: "Create JATS Document",
+  },
+  docbook: {
+    defaultName: "untitled.xml",
+    filters: { "DocBook XML": ["xml", "dbk"], "All files": ["*"] },
+    title: "Create DocBook Document",
+  },
 };
 
 /**
- * Prompt for a path, write a minimal TEI/JATS skeleton, and open it in jinneous.
+ * Prompt for a path, write a minimal TEI/JATS/DocBook skeleton, and open it in jinnastic.
  * `folderUri` (explorer context) seeds the save dialog's starting folder.
  */
 export async function createNewDocument(
   format: XmlFormat,
   folderUri?: vscode.Uri
 ): Promise<void> {
-  const isTei = format === "tei";
-  const defaultName = isTei ? "untitled.tei" : "untitled.xml";
-  const defaultUri = defaultSaveUri(defaultName, folderUri);
+  const options = SAVE_OPTIONS[format];
+  const defaultUri = defaultSaveUri(options.defaultName, folderUri);
 
   const uri = await vscode.window.showSaveDialog({
     defaultUri,
-    filters: isTei
-      ? { "TEI": ["tei", "xml"], "All files": ["*"] }
-      : { "JATS XML": ["xml"], "All files": ["*"] },
-    title: isTei ? "Create TEI Document" : "Create JATS Document",
+    filters: options.filters,
+    title: options.title,
     saveLabel: "Create",
   });
 
@@ -80,7 +116,7 @@ export async function createNewDocument(
   await vscode.commands.executeCommand(
     "vscode.openWith",
     uri,
-    JinneousEditorProvider.viewType
+    JinnasticEditorProvider.viewType
   );
 }
 

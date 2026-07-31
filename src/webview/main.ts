@@ -30,7 +30,7 @@ async function enableAuthorityLookup(): Promise<void> {
     return;
   }
   if (!document.querySelector("pb-page")) {
-    console.warn("jinneous: <pb-page> missing; authority lookup disabled");
+    console.warn("jinnastic: <pb-page> missing; authority lookup disabled");
     return;
   }
   try {
@@ -39,7 +39,7 @@ async function enableAuthorityLookup(): Promise<void> {
     // install before import so firstUpdated can resolve `../i18n/…`.
     if (!document.querySelector("script[src*='pb-components']")) {
       const marker = document.createElement("script");
-      marker.type = "application/vnd.jinneous.pb-components";
+      marker.type = "application/vnd.jinnastic.pb-components";
       marker.src = url;
       document.head.appendChild(marker);
     }
@@ -57,7 +57,7 @@ async function enableAuthorityLookup(): Promise<void> {
     await pageReady;
   } catch (err) {
     console.warn(
-      "jinneous: pb-components not available; authority lookup disabled",
+      "jinnastic: pb-components not available; authority lookup disabled",
       err
     );
   }
@@ -227,7 +227,7 @@ function load(text: string, assetBase?: string): void {
   try {
     editor.xml = text;
   } catch (err) {
-    console.error("jinneous: failed to load XML into editor", err);
+    console.error("jinnastic: failed to load XML into editor", err);
   }
   // Keep suppressing while load-triggered transactions keep arriving.
   armRemoteSettle();

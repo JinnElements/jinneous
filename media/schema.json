@@ -14,15 +14,13 @@
             "label": "<i class='bi bi-unindent'></i>"
         },
         "Clear Formatting": {
-            "command": "unsetAllMarks",
+            "command": "clearFormatting",
             "label": "<i class='bi bi-eraser'></i>",
             "order": 5
         },
         "choice/abbr/expan": {
             "command": "insertSnippet",
-            "args": [
-                "<tei-choice><tei-abbr>{abbrev}</tei-abbr><tei-expan>{expansion}</tei-expan></tei-choice>"
-            ],
+            "args": ["<tei-choice><tei-abbr>{abbrev}</tei-abbr><tei-expan>{expansion}</tei-expan></tei-choice>"],
             "select": "Textcritical",
             "label": "<i class='bi bi-three-dots'></i>"
         },
@@ -38,6 +36,17 @@
             "command": "insertFigure",
             "label": "<i class='bi bi-images'></i>",
             "select": "Blocks"
+        },
+        "Show/Hide Code": {
+            "command": "toggleSource",
+            "label": "<i class='bi bi-filetype-xml'></i>",
+            "order": 20
+        },
+        "Fullscreen": {
+            "command": "toggleFullscreen",
+            "label": "<i class='bi bi-fullscreen'></i>",
+            "order": 21,
+            "requiresAttribute": "fullscreen"
         }
     },
     "selects": {
@@ -107,48 +116,31 @@
                 "rend": {
                     "type": "string",
                     "default": "i",
-                    "enum": [
-                        "i",
-                        "b",
-                        "u",
-                        "code"
-                    ]
+                    "enum": ["i", "b", "u", "code"]
                 }
             },
             "keyboard": {
                 "Cmd-b": {
-                    "attributes": {
-                        "rend": "b"
-                    }
+                    "attributes": { "rend": "b" }
                 },
                 "Cmd-i": {
-                    "attributes": {
-                        "rend": "i"
-                    }
+                    "attributes": { "rend": "i" }
                 },
                 "ctrl-b": {
-                    "attributes": {
-                        "rend": "b"
-                    }
+                    "attributes": { "rend": "b" }
                 },
                 "ctrl-i": {
-                    "attributes": {
-                        "rend": "i"
-                    }
+                    "attributes": { "rend": "i" }
                 }
             },
             "toolbar": {
                 "Bold": {
-                    "attributes": {
-                        "rend": "b"
-                    },
+                    "attributes": { "rend": "b" },
                     "label": "<i class='bi bi-type-bold'></i>",
                     "order": 5
                 },
                 "Italic": {
-                    "attributes": {
-                        "rend": "i"
-                    },
+                    "attributes": { "rend": "i" },
                     "label": "<i class='bi bi-type-italic'></i>",
                     "order": 5
                 }
@@ -179,25 +171,17 @@
             "attributes": {
                 "level": {
                     "type": "string",
-                    "enum": [
-                        "m",
-                        "s",
-                        "a"
-                    ]
+                    "enum": ["m", "s", "a"]
                 }
             },
             "keyboard": {
                 "Mod-Alt-t": {
-                    "attributes": {
-                        "level": "m"
-                    }
+                    "attributes": { "level": "m" }
                 }
             },
             "toolbar": {
                 "Title": {
-                    "attributes": {
-                        "level": "m"
-                    },
+                    "attributes": { "level": "m" },
                     "label": "<i class='bi bi-quote'></i>",
                     "select": "Textcritical",
                     "order": 2
@@ -211,6 +195,7 @@
         "figure": {
             "type": "block",
             "selectable": true,
+            "gapCursor": true,
             "content": "(graphic|figDesc|head)*"
         },
         "figDesc": {
@@ -435,10 +420,7 @@
             "attributes": {
                 "rend": {
                     "type": "string",
-                    "enum": [
-                        "ordered",
-                        "unordered"
-                    ],
+                    "enum": ["ordered", "unordered"],
                     "open": true
                 }
             },
@@ -450,16 +432,12 @@
             "toolbar": {
                 "List": {
                     "select": "Blocks",
-                    "attributes": {
-                        "rend": "unordered"
-                    },
+                    "attributes": { "rend": "unordered" },
                     "label": "<i class='bi bi-list-ul'></i>"
                 },
                 "Numbered list": {
                     "select": "Blocks",
-                    "attributes": {
-                        "rend": "ordered"
-                    },
+                    "attributes": { "rend": "ordered" },
                     "label": "<i class='bi bi-list-ol'></i>"
                 }
             },
@@ -467,16 +445,12 @@
                 {
                     "find": "^\\s*([-+*])\\s$",
                     "type": "wrapping",
-                    "attributes": {
-                        "rend": "unordered"
-                    }
+                    "attributes": { "rend": "unordered" }
                 },
                 {
                     "find": "^\\s*(\\d+)\\.\\s$",
                     "type": "wrapping",
-                    "attributes": {
-                        "rend": "ordered"
-                    }
+                    "attributes": { "rend": "ordered" }
                 }
             ]
         },
@@ -621,11 +595,7 @@
                 "unit": {
                     "type": "string",
                     "default": "chars",
-                    "enum": [
-                        "chars",
-                        "lines",
-                        "words"
-                    ]
+                    "enum": ["chars", "lines", "words"]
                 },
                 "quantity": {
                     "type": "string"
@@ -641,10 +611,7 @@
         "unclear": {
             "type": "inline",
             "attributes": {
-                "rend": {
-                    "type": "string",
-                    "default": "unclear"
-                }
+                "rend": { "type": "string", "default": "unclear" }
             },
             "toolbar": {
                 "Unclear": {
@@ -655,26 +622,16 @@
         },
         "gloss": {
             "type": "inline",
-            "attributes": {
-                "target": {
-                    "type": "string"
-                }
-            }
+            "attributes": { "target": { "type": "string" } }
         },
         "footnote-reference": {
             "type": "inline",
-            "attributes": {
-                "n": {
-                    "type": "number"
-                }
-            }
+            "attributes": { "n": { "type": "number" } }
         },
         "supplied": {
             "type": "inline",
             "attributes": {
-                "reason": {
-                    "type": "string"
-                }
+                "reason": { "type": "string" }
             },
             "toolbar": {
                 "Supplied": {
@@ -700,9 +657,7 @@
             },
             "toolbar": {
                 "PageBreak": {
-                    "attributes": {
-                        "n": "22"
-                    },
+                    "attributes": { "n": "22" },
                     "label": "<i class='bi bi-file-earmark-break'></i>",
                     "select": "Textcritical",
                     "order": 3
@@ -713,9 +668,7 @@
             "type": "empty",
             "label": "&#x21B5;",
             "attributes": {
-                "n": {
-                    "type": "string"
-                }
+                "n": { "type": "string" }
             },
             "toolbar": {
                 "LineBreak": {

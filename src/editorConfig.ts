@@ -2,7 +2,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
 
-export type XmlFormat = "tei" | "jats";
+export type XmlFormat = "tei" | "jats" | "docbook";
 
 export type EditorConfig = {
   format: XmlFormat;
@@ -15,6 +15,16 @@ export type EditorConfig = {
 };
 
 const TEI_NS = "http://www.tei-c.org/ns/1.0";
+const DOCBOOK_NS = "http://docbook.org/ns/docbook";
+
+const BUNDLED_SCHEMA: Record<
+  XmlFormat,
+  { file: string; settingKey: string }
+> = {
+  tei: { file: "schema.json", settingKey: "schemas.tei" },
+  jats: { file: "jats-schema.json", settingKey: "schemas.jats" },
+  docbook: { file: "docbook-schema.json", settingKey: "schemas.docbook" },
+};
 
 /**
  * Resolve format + schema for a document. Format and schema are separate steps
@@ -30,10 +40,14 @@ export function resolveEditorConfig(
 
 export function resolveFormat(document: vscode.TextDocument): XmlFormat {
   const configured = vscode.workspace
-    .getConfiguration("jinneous")
+    .getConfiguration("jinnastic")
     .get<"auto" | XmlFormat>("format", "auto");
 
-  if (configured === "tei" || configured === "jats") {
+  if (
+    configured === "tei" ||
+    configured === "jats" ||
+    configured === "docbook"
+  ) {
     return configured;
   }
 
@@ -41,12 +55,15 @@ export function resolveFormat(document: vscode.TextDocument): XmlFormat {
   if (fileName.endsWith(".tei")) {
     return "tei";
   }
+  if (fileName.endsWith(".dbk") || fileName.endsWith(".docbook")) {
+    return "docbook";
+  }
 
   return detectXmlFormat(document.getText()) ?? "tei";
 }
 
 /**
- * Sniff TEI vs JATS from the XML prolog + root start-tag.
+ * Sniff TEI / JATS / DocBook from the XML prolog + root start-tag.
  * Returns `undefined` when the document is empty or inconclusive.
  */
 export function detectXmlFormat(text: string): XmlFormat | undefined {
@@ -55,6 +72,9 @@ export function detectXmlFormat(text: string): XmlFormat | undefined {
   // xml-model / DOCTYPE / schemaLocation hints (secondary).
   if (/\btei[_-]?c\.org\b|\btei_all\b|\.odd\b/i.test(head)) {
     return "tei";
+  }
+  if (/\bdocbook\.org\b/i.test(head)) {
+    return "docbook";
   }
   if (
     /\bjats\b|\bnlm\b.*\.dtd|\bjournalpublishing\b|\barchiving\b/i.test(head) &&
@@ -74,6 +94,10 @@ export function detectXmlFormat(text: string): XmlFormat | undefined {
 
   if (xmlns === TEI_NS || localName === "TEI") {
     return "tei";
+  }
+
+  if (xmlns === DOCBOOK_NS) {
+    return "docbook";
   }
 
   if (
@@ -129,7 +153,7 @@ export function resolveSchema(
   format: XmlFormat,
   extensionUri: vscode.Uri
 ): EditorConfig {
-  const bundledName = format === "jats" ? "jats-schema.json" : "schema.json";
+  const { file: bundledName, settingKey } = BUNDLED_SCHEMA[format];
   const bundledUri = vscode.Uri.joinPath(extensionUri, "media", bundledName);
   const bundled: EditorConfig = {
     format,
@@ -138,9 +162,8 @@ export function resolveSchema(
     customSchema: false,
   };
 
-  const settingKey = format === "jats" ? "schemas.jats" : "schemas.tei";
   const configured = vscode.workspace
-    .getConfiguration("jinneous")
+    .getConfiguration("jinnastic")
     .get<string>(settingKey, "")
     .trim();
 
@@ -151,7 +174,7 @@ export function resolveSchema(
   const resolved = resolveConfiguredPath(configured);
   if (!resolved || !fs.existsSync(resolved)) {
     void vscode.window.showWarningMessage(
-      `jinneous: schema for ${format} not found at "${configured}"; using bundled default.`
+      `jinnastic: schema for ${format} not found at "${configured}"; using bundled default.`
     );
     return bundled;
   }

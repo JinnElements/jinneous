@@ -1,12 +1,12 @@
 import * as vscode from "vscode";
-import { JinneousEditorProvider } from "./jinneousEditorProvider";
+import { JinnasticEditorProvider } from "./jinnasticEditorProvider";
 import { createNewDocument } from "./newDocument";
 
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.window.registerCustomEditorProvider(
-      JinneousEditorProvider.viewType,
-      new JinneousEditorProvider(context),
+      JinnasticEditorProvider.viewType,
+      new JinnasticEditorProvider(context),
       {
         webviewOptions: { retainContextWhenHidden: true },
         supportsMultipleEditorsPerDocument: false,
@@ -16,7 +16,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      "jinneous.openEditor",
+      "jinnastic.openEditor",
       async (uri?: vscode.Uri) => {
         const target = uri ?? vscode.window.activeTextEditor?.document.uri;
         if (!target) {
@@ -25,7 +25,7 @@ export function activate(context: vscode.ExtensionContext): void {
         await vscode.commands.executeCommand(
           "vscode.openWith",
           target,
-          JinneousEditorProvider.viewType
+          JinnasticEditorProvider.viewType
         );
       }
     )
@@ -33,12 +33,16 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     vscode.commands.registerCommand(
-      "jinneous.newTeiDocument",
+      "jinnastic.newTeiDocument",
       (uri?: vscode.Uri) => createNewDocument("tei", uri)
     ),
     vscode.commands.registerCommand(
-      "jinneous.newJatsDocument",
+      "jinnastic.newJatsDocument",
       (uri?: vscode.Uri) => createNewDocument("jats", uri)
+    ),
+    vscode.commands.registerCommand(
+      "jinnastic.newDocbookDocument",
+      (uri?: vscode.Uri) => createNewDocument("docbook", uri)
     )
   );
 }

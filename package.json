@@ -1,11 +1,11 @@
 {
-  "name": "jinneous",
-  "displayName": "jinneous",
-  "description": "A WYSIWYM writing surface for TEI and JATS documents, powered by JinnTap — a Word-style companion to source-level XML editing.",
+  "name": "jinnastic",
+  "displayName": "jinnastic",
+  "description": "A WYSIWYM writing surface for TEI, JATS, and DocBook documents, powered by JinnTap — a Word-style companion to source-level XML editing.",
   "version": "0.1.0",
   "publisher": "eXist-db",
   "license": "GPL-3.0-or-later",
-  "icon": "media/jinneous-logo.png",
+  "icon": "media/jinnastic-logo.png",
   "engines": {
     "vscode": "^1.84.0"
   },
@@ -13,9 +13,10 @@
     "Other"
   ],
   "keywords": [
-    "jinneous",
+    "jinnastic",
     "TEI",
     "JATS",
+    "DocBook",
     "XML",
     "WYSIWYM",
     "JinnTap",
@@ -28,14 +29,20 @@
   "contributes": {
     "customEditors": [
       {
-        "viewType": "jinneous.tapEditor",
-        "displayName": "Jinneous",
+        "viewType": "jinnastic.tapEditor",
+        "displayName": "Jinnastic",
         "selector": [
           {
             "filenamePattern": "*.xml"
           },
           {
             "filenamePattern": "*.tei"
+          },
+          {
+            "filenamePattern": "*.dbk"
+          },
+          {
+            "filenamePattern": "*.docbook"
           }
         ],
         "priority": "option"
@@ -43,87 +50,108 @@
     ],
     "commands": [
       {
-        "command": "jinneous.openEditor",
-        "title": "Open in jinneous (WYSIWYM)",
-        "category": "jinneous",
+        "command": "jinnastic.openEditor",
+        "title": "Open in jinnastic (WYSIWYM)",
+        "category": "jinnastic",
         "icon": "$(edit)"
       },
       {
-        "command": "jinneous.newTeiDocument",
+        "command": "jinnastic.newTeiDocument",
         "title": "New TEI Document",
-        "category": "jinneous",
+        "category": "jinnastic",
         "icon": "$(new-file)"
       },
       {
-        "command": "jinneous.newJatsDocument",
+        "command": "jinnastic.newJatsDocument",
         "title": "New JATS Document",
-        "category": "jinneous",
+        "category": "jinnastic",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "jinnastic.newDocbookDocument",
+        "title": "New DocBook Document",
+        "category": "jinnastic",
         "icon": "$(new-file)"
       }
     ],
     "configuration": {
-      "title": "jinneous",
+      "title": "jinnastic",
       "properties": {
-        "jinneous.format": {
+        "jinnastic.format": {
           "type": "string",
           "enum": [
             "auto",
             "tei",
-            "jats"
+            "jats",
+            "docbook"
           ],
           "default": "auto",
-          "description": "XML dialect for the visual editor. \"auto\" detects TEI vs JATS from the file name and root element; \"tei\" / \"jats\" force that format."
+          "description": "XML dialect for the visual editor. \"auto\" detects TEI / JATS / DocBook from the file name and root element; \"tei\" / \"jats\" / \"docbook\" force that format."
         },
-        "jinneous.schemas.tei": {
+        "jinnastic.schemas.tei": {
           "type": "string",
           "default": "",
           "description": "Path to a custom JinnTap schema JSON for TEI documents. Empty uses the bundled schema. Absolute, or relative to the first workspace folder."
         },
-        "jinneous.schemas.jats": {
+        "jinnastic.schemas.jats": {
           "type": "string",
           "default": "",
           "description": "Path to a custom JinnTap schema JSON for JATS documents. Empty uses the bundled schema. Absolute, or relative to the first workspace folder."
+        },
+        "jinnastic.schemas.docbook": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom JinnTap schema JSON for DocBook documents. Empty uses the bundled schema. Absolute, or relative to the first workspace folder."
         }
       }
     },
     "menus": {
       "editor/title": [
         {
-          "command": "jinneous.openEditor",
-          "when": "editorLangId == xml && activeCustomEditorId != jinneous.tapEditor",
+          "command": "jinnastic.openEditor",
+          "when": "editorLangId == xml && activeCustomEditorId != jinnastic.tapEditor",
           "group": "navigation"
         }
       ],
       "explorer/context": [
         {
-          "command": "jinneous.openEditor",
+          "command": "jinnastic.openEditor",
           "when": "resourceLangId == xml",
           "group": "navigation"
         },
         {
-          "command": "jinneous.newTeiDocument",
+          "command": "jinnastic.newTeiDocument",
           "when": "explorerResourceIsFolder",
           "group": "navigation@9"
         },
         {
-          "command": "jinneous.newJatsDocument",
+          "command": "jinnastic.newJatsDocument",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "jinnastic.newDocbookDocument",
           "when": "explorerResourceIsFolder",
           "group": "navigation@9"
         }
       ],
       "file/newFile": [
         {
-          "command": "jinneous.newTeiDocument",
+          "command": "jinnastic.newTeiDocument",
           "group": "file"
         },
         {
-          "command": "jinneous.newJatsDocument",
+          "command": "jinnastic.newJatsDocument",
+          "group": "file"
+        },
+        {
+          "command": "jinnastic.newDocbookDocument",
           "group": "file"
         }
       ],
       "commandPalette": [
         {
-          "command": "jinneous.openEditor",
+          "command": "jinnastic.openEditor",
           "when": "editorLangId == xml"
         }
       ]
@@ -144,7 +172,7 @@
     "typescript": "^5.4.0"
   },
   "dependencies": {
-    "@jinntec/jinntap": "^1.34.5",
+    "@jinntec/jinntap": "^2.1.1",
     "@teipublisher/pb-components": "^3.6.6",
     "xml-formatter": "^3.7.0"
   }

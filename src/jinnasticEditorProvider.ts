@@ -35,8 +35,8 @@ type WebviewToHost =
  * question to validate before relying on the visual editor for source-tracked
  * files; it is not yet addressed here.
  */
-export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
-  public static readonly viewType = "jinneous.tapEditor";
+export class JinnasticEditorProvider implements vscode.CustomTextEditorProvider {
+  public static readonly viewType = "jinnastic.tapEditor";
 
   constructor(private readonly context: vscode.ExtensionContext) {}
 
@@ -207,7 +207,7 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
         "pb-components-theme.css"
       )
     );
-    // Bundled TEI/JATS schema, or a path from jinneous.schemas.<format>.
+    // Bundled TEI/JATS/DocBook schema, or a path from jinnastic.schemas.<format>.
     // Graphic `url` / xlink:href uses the Asset connector; the webview store
     // lists images under the document folder (read-only — no upload/delete).
     const schema = webview.asWebviewUri(editorConfig.schemaUri);
@@ -233,7 +233,7 @@ export class JinneousEditorProvider implements vscode.CustomTextEditorProvider {
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="${style}" rel="stylesheet" />
-  <title>jinneous</title>
+  <title>jinnastic</title>
 </head>
 <body data-pb-components="${pbComponents}" data-format="${editorConfig.format}">
   <pb-page endpoint="." api-version="1.0.0" theme="${pbTheme}">

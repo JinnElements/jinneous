@@ -27,7 +27,7 @@ export type WorkspaceAssetStore = {
 const ABSOLUTE = /^(https?:|data:|blob:)/i;
 
 const READ_ONLY =
-  "Place image files next to the XML document (or in a subfolder). Upload and delete are not available in jinneous.";
+  "Place image files next to the XML document (or in a subfolder). Upload and delete are not available in jinnastic.";
 
 export function createWorkspaceAssetStore(options: {
   requestList: () => Promise<AssetMeta[]>;
